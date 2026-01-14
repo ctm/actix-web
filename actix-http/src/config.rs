@@ -66,7 +66,7 @@ impl ServiceConfigBuilder {
     /// request and while waiting for the server response. Setting this to `false` will cause the
     /// server to abort the connection handling as soon as it detects an EOF from the client
     pub fn h1_allow_half_closed(mut self, allow: bool) -> Self {
-        self.inner.h1_allow_half_closed = allow;
+        self.inner.h1_allow_half_closed = false; // DO NOT COMMIT allow;
         self
     }
 
@@ -100,7 +100,7 @@ impl Default for Inner {
             secure: false,
             local_addr: None,
             date_service: DateService::new(),
-            h1_allow_half_closed: true,
+            h1_allow_half_closed: false, // DO NOT COMMIT true,
         }
     }
 }
@@ -121,7 +121,7 @@ impl ServiceConfig {
             secure,
             local_addr,
             date_service: DateService::new(),
-            h1_allow_half_closed: true,
+            h1_allow_half_closed: false, // DO NOT COMMIT true,
         }))
     }
 
@@ -178,7 +178,7 @@ impl ServiceConfig {
     /// request and while waiting for the server response. If this configuration is `false`, the
     /// server will abort the connection handling as soon as it detects an EOF from the client
     pub fn h1_allow_half_closed(&self) -> bool {
-        self.0.h1_allow_half_closed
+        false // DO NOT COMMIT self.0.h1_allow_half_closed
     }
 
     pub(crate) fn now(&self) -> Instant {

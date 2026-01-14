@@ -41,7 +41,7 @@ where
             client_disconnect_timeout: Duration::ZERO,
             secure: false,
             local_addr: None,
-            h1_allow_half_closed: true,
+            h1_allow_half_closed: false, // DO NOT COMMIT
 
             // dispatcher parts
             expect: ExpectHandler,
@@ -134,7 +134,7 @@ where
     ///
     /// The default behavior is to allow, i.e. `true`
     pub fn h1_allow_half_closed(mut self, allow: bool) -> Self {
-        self.h1_allow_half_closed = allow;
+        self.h1_allow_half_closed = false; // DO NOT COMMIT allow;
         self
     }
 
@@ -156,7 +156,7 @@ where
             client_disconnect_timeout: self.client_disconnect_timeout,
             secure: self.secure,
             local_addr: self.local_addr,
-            h1_allow_half_closed: self.h1_allow_half_closed,
+            h1_allow_half_closed: false, // DO NOT COMMIT self.h1_allow_half_closed,
             expect: expect.into_factory(),
             upgrade: self.upgrade,
             on_connect_ext: self.on_connect_ext,
@@ -181,7 +181,7 @@ where
             client_disconnect_timeout: self.client_disconnect_timeout,
             secure: self.secure,
             local_addr: self.local_addr,
-            h1_allow_half_closed: self.h1_allow_half_closed,
+            h1_allow_half_closed: false, // DO NOT COMMIT self.h1_allow_half_closed,
             expect: self.expect,
             upgrade: Some(upgrade.into_factory()),
             on_connect_ext: self.on_connect_ext,
@@ -217,7 +217,7 @@ where
             .client_disconnect_timeout(self.client_disconnect_timeout)
             .secure(self.secure)
             .local_addr(self.local_addr)
-            .h1_allow_half_closed(self.h1_allow_half_closed)
+            .h1_allow_half_closed(false) // DO NOT COMMIT self.h1_allow_half_closed)
             .build();
 
         H1Service::with_config(cfg, service.into_factory())
@@ -243,7 +243,7 @@ where
             .client_disconnect_timeout(self.client_disconnect_timeout)
             .secure(self.secure)
             .local_addr(self.local_addr)
-            .h1_allow_half_closed(self.h1_allow_half_closed)
+            .h1_allow_half_closed(false) // DO NOT COMMIT self.h1_allow_half_closed)
             .build();
 
         crate::h2::H2Service::with_config(cfg, service.into_factory())
@@ -266,7 +266,7 @@ where
             .client_disconnect_timeout(self.client_disconnect_timeout)
             .secure(self.secure)
             .local_addr(self.local_addr)
-            .h1_allow_half_closed(self.h1_allow_half_closed)
+            .h1_allow_half_closed(false) // DO NOT COMMIT self.h1_allow_half_closed)
             .build();
 
         HttpService::with_config(cfg, service.into_factory())
